@@ -1,0 +1,184 @@
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body style="
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ffd6e0,#d6f0ff,#fff7d6);
+color:#222;
+text-align:center;
+">
+
+<!-- ENTRY -->
+<div id="entry" style="margin-top:110px;">
+  <h1 style="font-size:42px;">(>_<) ONLY YOU CAN OPEN THIS</h1>
+
+  <p>something cute is waiting inside...</p>
+
+  <p>what does your favourite person call you?</p>
+
+  <input id="pass" style="padding:12px; font-size:16px; border-radius:10px;">
+
+  <br><br>
+
+  <button onclick="check()" style="padding:10px 20px; border-radius:20px;">
+    enter
+  </button>
+
+  <p id="msg"></p>
+</div>
+
+<!-- MAIN -->
+<div id="main" style="display:none; margin-top:80px;">
+
+  <h1>(T_T) hey...</h1>
+
+  <p style="font-size:18px;">
+    i know i messed up<br>
+    i didn’t mean to hurt you
+  </p>
+
+  <p>can i try again?</p>
+
+  <button onclick="yes()" style="padding:10px 20px; border-radius:20px;">yes</button>
+
+  <button onclick="no()" style="padding:10px 20px; border-radius:20px;">no</button>
+
+  <p id="noMsg"></p>
+</div>
+
+<!-- LETTER + ENVELOPE -->
+<div id="letter" style="display:none; margin-top:80px;">
+
+  <div id="envelope" onclick="openEnvelope()" style="
+    width:220px;
+    height:140px;
+    margin:auto;
+    background:#fff;
+    border:2px solid #999;
+    position:relative;
+    cursor:pointer;
+  ">
+
+    <div style="
+      position:absolute;
+      width:0;
+      height:0;
+      border-left:110px solid transparent;
+      border-right:110px solid transparent;
+      border-top:70px solid #ddd;
+      top:0;
+      left:0;
+    "></div>
+
+    <p style="margin-top:55px;">open me</p>
+  </div>
+
+  <div id="paper" style="
+    display:none;
+    width:60%;
+    margin:30px auto;
+    background:white;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0px 6px 20px rgba(0,0,0,0.2);
+    text-align:left;
+  ">
+
+    <h2 style="text-align:center;">A Small Letter For You</h2>
+
+    <p style="line-height:1.6;">
+      (T_T)<br><br>
+
+      i don’t know how to say this perfectly...<br><br>
+
+      but thank you for staying.<br>
+      thank you for not walking away.<br><br>
+
+      i promise i’ll be better.<br>
+      not just in words... but in actions.<br><br>
+
+      you matter to your goru more than you know.
+    </p>
+  </div>
+
+  <p id="confetti" style="margin-top:20px;"></p>
+</div>
+
+<script>
+
+// ENTRY CHECK
+function check() {
+  var v = document.getElementById("pass").value.toLowerCase().trim();
+
+  if (v === "jolokia") {
+    document.getElementById("entry").style.display = "none";
+    document.getElementById("main").style.display = "block";
+  } else {
+    document.getElementById("msg").innerHTML = "(>_<) try again";
+  }
+}
+
+// NO BUTTON TEXTS
+var texts = [
+  "please...",
+  "don’t say no",
+  "are you sure?",
+  "your goru will be sad",
+  "one more chance",
+  "i’ll fix everything"
+];
+
+var i = 0;
+
+function no() {
+  document.getElementById("noMsg").innerHTML = texts[i];
+  i = (i + 1) % texts.length;
+}
+
+// YES → OPEN LETTER
+function yes() {
+  document.getElementById("main").style.display = "none";
+  document.getElementById("letter").style.display = "block";
+}
+
+// ENVELOPE OPEN
+function openEnvelope() {
+  document.getElementById("envelope").style.display = "none";
+  document.getElementById("paper").style.display = "block";
+
+  hearts();
+}
+
+// HEART PARTICLES
+function hearts() {
+  var box = document.getElementById("confetti");
+
+  var symbols = ["<3", "(♡)", "(T_T)", "<3", "(♡‿♡)"];
+  var colors = ["#ff4d6d","#ff758f","#ffb3c1","#ff8fab"];
+
+  var i = 0;
+
+  var interval = setInterval(function () {
+    var span = document.createElement("span");
+    span.innerHTML = symbols[i % symbols.length] + " ";
+    span.style.color = colors[i % colors.length];
+    span.style.fontSize = "18px";
+
+    box.appendChild(span);
+
+    i++;
+
+    if (i > 120) {
+      clearInterval(interval);
+      box.innerHTML += "<br><br>(T_T) thank you...";
+    }
+  }, 30);
+}
+
+</script>
+
+</body>
+</html>
